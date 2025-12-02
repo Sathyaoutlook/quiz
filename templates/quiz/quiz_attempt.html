@@ -1,0 +1,202 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ quiz.title }} - Quiz Attempt{% endblock %}
+
+{% block extra_css %}
+<style>
+    .timer {
+        font-size: 1.5rem;
+        font-weight: bold;
+        padding: 10px 15px;
+        border-radius: 5px;
+    }
+    .timer.warning {
+        background-color: #fff3cd;
+        color: #856404;
+    }
+    .timer.danger {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+    .question-card {
+        border-left: 4px solid #0d6efd;
+        margin-bottom: 2rem;
+    }
+    .choice-item {
+        margin-bottom: 1rem;
+    }
+    .choice-label {
+        cursor: pointer;
+        padding: 12px;
+        border-radius: 5px;
+        border: 2px solid #e0e0e0;
+        transition: all 0.3s ease;
+    }
+    .choice-label:hover {
+        border-color: #0d6efd;
+        background-color: #f8f9fa;
+    }
+    .choice-input:checked + .choice-label {
+        background-color: #e7f1ff;
+        border-color: #0d6efd;
+    }
+    .choice-input {
+        display: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Quiz Header -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h2><i class="fas fa-pencil-alt text-primary"></i> {{ quiz.title }}</h2>
+            <p class="text-muted">{{ quiz.questions.count }} Questions | {{ quiz.total_marks }} Marks</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+            <div class="timer" id="timer">
+                <i class="fas fa-hourglass-start"></i> <span id="time">{{ quiz.duration_minutes }}:00</span>
+            </div>
+        </div>
+    </div>
+
+    <form method="POST" action="{% url 'quiz:submit_quiz' quiz.id %}" class="needs-validation" novalidate id="quizForm">
+        {% csrf_token %}
+        
+        <div class="row">
+            <div class="col-md-8">
+                <!-- Questions Section -->
+                {% for question in questions %}
+                    <div class="card question-card shadow-sm mb-4">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0">
+                                <span class="badge bg-primary">Q{{ forloop.counter }}</span>
+                                {{ question.question_text }}
+                                <span class="badge bg-info ms-2">{{ question.marks }} marks</span>
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="choices">
+                                {% for choice in question.choices.all %}
+                                    <div class="choice-item">
+                                        <input type="radio" 
+                                               id="choice_{{ choice.id }}" 
+                                               name="question_{{ question.id }}" 
+                                               value="{{ choice.id }}"
+                                               class="choice-input">
+                                        <label for="choice_{{ choice.id }}" class="choice-label d-block">
+                                            <i class="fas fa-circle"></i> {{ choice.choice_text }}
+                                        </label>
+                                    </div>
+                                {% empty %}
+                                    <p class="text-muted">No choices available for this question.</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle"></i> No questions found in this quiz.
+                    </div>
+                {% endfor %}
+
+                <!-- Submit Button -->
+                <div class="mb-4">
+                    <button type="submit" class="btn btn-success btn-lg w-100">
+                        <i class="fas fa-check-circle"></i> Submit Quiz
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-md-4">
+                <div class="card shadow-sm sticky-top" style="top: 80px;">
+                    <div class="card-header bg-primary text-white">
+                        <h6 class="mb-0">Quiz Information</h6>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-2">
+                            <strong><i class="fas fa-book"></i> Title:</strong><br>
+                            {{ quiz.title }}
+                        </p>
+                        <hr>
+                        <p class="mb-2">
+                            <strong><i class="fas fa-tasks"></i> Questions:</strong><br>
+                            {{ quiz.questions.count }}
+                        </p>
+                        <hr>
+                        <p class="mb-2">
+                            <strong><i class="fas fa-star"></i> Total Marks:</strong><br>
+                            {{ quiz.total_marks }}
+                        </p>
+                        <hr>
+                        <p class="mb-2">
+                            <strong><i class="fas fa-hourglass"></i> Duration:</strong><br>
+                            {{ quiz.duration_minutes }} minutes
+                        </p>
+                        <hr>
+                        <p class="mb-0">
+                            <strong><i class="fas fa-check"></i> Pass Marks:</strong><br>
+                            {{ quiz.passing_marks }}
+                        </p>
+                        <div class="alert alert-info mt-3 mb-0">
+                            <small>
+                                <i class="fas fa-info-circle"></i> Make sure to review all answers before submitting. You can re-attempt this quiz.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Timer functionality
+    let durationMinutes = {{ quiz.duration_minutes }};
+    let totalSeconds = durationMinutes * 60;
+    let remainingSeconds = totalSeconds;
+
+    const timerElement = document.getElementById('timer');
+    const timeDisplay = document.getElementById('time');
+    const quizForm = document.getElementById('quizForm');
+
+    function updateTimer() {
+        const minutes = Math.floor(remainingSeconds / 60);
+        const seconds = remainingSeconds % 60;
+        timeDisplay.textContent = String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+
+        if (remainingSeconds <= 300) { // 5 minutes
+            timerElement.classList.add('warning');
+        }
+        if (remainingSeconds <= 60) { // 1 minute
+            timerElement.classList.remove('warning');
+            timerElement.classList.add('danger');
+        }
+        if (remainingSeconds <= 0) {
+            clearInterval(timerInterval);
+            alert('Time is up! Your quiz will be submitted.');
+            quizForm.submit();
+            return;
+        }
+
+        remainingSeconds--;
+    }
+
+    updateTimer();
+    const timerInterval = setInterval(updateTimer, 1000);
+
+    // Prevent form submission validation
+    quizForm.addEventListener('submit', function(e) {
+        // Allow submission even with unanswered questions
+        return true;
+    });
+});
+</script>
+{% endblock %}

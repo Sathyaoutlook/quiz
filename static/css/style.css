@@ -1,0 +1,628 @@
+/* =================================
+   Global Styles
+   ================================= */
+:root {
+    /* Indian Flag Colors */
+    --primary-color: #FF9933;
+    --primary-dark: #E67E22;
+    --secondary-color: #138808;
+    --success-color: #138808;
+    --danger-color: #d32f2f;
+    --warning-color: #FF9933;
+    --info-color: #000080;
+    --light-color: #f5f5f5;
+    --dark-color: #000080;
+    --neutral: #666666;
+    --white: #ffffff;
+    --indian-saffron: #FF9933;
+    --indian-white: #FFFFFF;
+    --indian-green: #138808;
+    --indian-blue: #000080;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+    color: #1a237e;
+}
+
+/* =================================
+   Navigation Styles
+   ================================= */
+.navbar {
+    box-shadow: 0 4px 20px rgba(255, 153, 51, 0.25);
+    background: linear-gradient(90deg, var(--indian-saffron) 0%, var(--indian-saffron) 33%, var(--indian-white) 33%, var(--indian-white) 66%, var(--indian-green) 66%, var(--indian-green) 100%);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+}
+
+.nav-link {
+    transition: color 0.3s ease;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: #fff !important;
+}
+
+/* =================================
+   Alert Messages
+   ================================= */
+.alert {
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.alert-success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+.alert-info {
+    background-color: #cfe2ff;
+    color: #084298;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    color: #664d03;
+}
+
+/* =================================
+   Card Styles
+   ================================= */
+.card {
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    border: 2px solid #ff6b35;
+    background: white;
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.12);
+}
+
+.card:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    border-radius: 12px 12px 0 0 !important;
+    font-weight: 600;
+    border: none;
+    padding: 1.25rem;
+    background: linear-gradient(135deg, #ff6b35 0%, #ff9800 100%);
+    color: white;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.card-footer {
+    border-radius: 0 0 12px 12px !important;
+    border-top: 1px solid #e2e8f0;
+    background-color: #f5f5f5;
+}
+
+/* =================================
+   Button Styles
+   ================================= */
+.btn {
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--indian-saffron);
+    color: var(--white);
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-secondary {
+    background-color: var(--indian-green);
+    color: var(--white);
+    border: none;
+}
+
+.btn-secondary:hover {
+    background-color: #0b6623;
+}
+
+/* =================================
+   Header Styles
+   ================================= */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--indian-blue);
+    font-weight: bold;
+}
+
+/* =================================
+   Link Styles
+   ================================= */
+a {
+    color: var(--indian-blue);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+/* =================================
+   Form Styles
+   ================================= */
+.form-control,
+.form-select {
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: white;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.form-label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.invalid-feedback {
+    font-size: 0.9rem;
+    color: var(--danger-color);
+}
+
+/* =================================
+   Badge Styles
+   ================================= */
+.badge {
+    padding: 0.5rem 0.75rem;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 0.85rem;
+}
+
+.badge-lg {
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+}
+
+/* =================================
+   Progress Bar
+   ================================= */
+.progress {
+    border-radius: 10px;
+    background-color: #e2e8f0;
+    height: 25px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #ff6b35, #138808);
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: width 0.6s ease;
+}
+
+/* =================================
+   Dashboard Styles
+   ================================= */
+.dashboard-card {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.2);
+}
+
+.stat-card {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.stat-card i {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.8;
+}
+
+/* =================================
+   Quiz Question Styles
+   ================================= */
+.question-card {
+    background-color: white;
+    border-radius: 10px;
+    border-left: 5px solid var(--primary-color);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.choices {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+:root {
+    --indian-saffron: #FF9933;
+    --indian-white: #FFFFFF;
+    --indian-green: #138808;
+    --indian-blue: #000080;
+}
+.choice-label {
+    cursor: pointer;
+    padding: 1rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    background-color: white;
+}
+
+.choice-label:hover {
+.navbar {
+    background: var(--indian-saffron);
+    color: var(--indian-white);
+}
+    border-color: var(--primary-color);
+.btn-indian {
+    background: var(--indian-green);
+    color: var(--indian-white);
+    border: 2px solid var(--indian-blue);
+}
+    background-color: #f0f4ff;
+.footer {
+    background: var(--indian-green);
+    color: var(--indian-white);
+}
+}
+.highlight {
+    background: var(--indian-saffron);
+    color: var(--indian-blue);
+}
+
+.choice-input:checked + .choice-label {
+    background: linear-gradient(135deg, #f0f4ff 0%, #f5e6ff 100%);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* =================================
+   Result Styles
+   ================================= */
+.result-container {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: white;
+    padding: 2rem 0;
+    margin-bottom: 2rem;
+}
+
+.result-score {
+    font-size: 3rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.result-percentage {
+    font-size: 1.5rem;
+    text-align: center;
+    margin-top: 0.5rem;
+}
+
+.answer-correct {
+    border-left: 4px solid var(--success-color);
+    background-color: #f1f6f5;
+}
+
+.answer-incorrect {
+    border-left: 4px solid var(--danger-color);
+    background-color: #f8f5f5;
+}
+
+.answer-unanswered {
+    border-left: 4px solid var(--warning-color);
+    background-color: #fffbf0;
+}
+
+/* =================================
+   Timer Styles
+   ================================= */
+.timer {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 6px;
+    background-color: #e7f1ff;
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.timer.warning {
+    background-color: #fff3cd;
+    color: #664d03;
+}
+
+.timer.danger {
+    background-color: #f8d7da;
+    color: #842029;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* =================================
+   Footer Styles
+   ================================= */
+footer {
+    background-color: var(--dark-color);
+    color: white;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: auto;
+}
+
+footer h5 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.text-muted {
+    color: #6c757d !important;
+}
+
+/* =================================
+   Responsive Design
+   ================================= */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0.5rem 0;
+    }
+
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+
+    .btn-lg {
+        padding: 0.6rem 1.2rem;
+        font-size: 1rem;
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+
+    .question-card {
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .choice-label {
+        padding: 0.8rem;
+    }
+
+    .stat-card i {
+        font-size: 2rem;
+    }
+
+    .result-score {
+        font-size: 2.5rem;
+    }
+
+    h1 {
+        font-size: 1.75rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .row > [class*='col-'] {
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        padding: 0 0.75rem;
+    }
+
+    .navbar-brand {
+        font-size: 1rem;
+    }
+
+    .btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .btn-lg {
+        padding: 0.5rem 1rem;
+        font-size: 0.95rem;
+    }
+
+    .card {
+        border-radius: 6px;
+    }
+
+    .card-header {
+        padding: 1rem;
+    }
+
+    .question-card {
+        padding: 0.75rem;
+        border-left-width: 3px;
+    }
+
+    .result-score {
+        font-size: 2rem;
+    }
+
+    .timer {
+        font-size: 0.95rem;
+        padding: 8px 12px;
+    }
+
+    .badge {
+        font-size: 0.75rem;
+        padding: 0.4rem 0.6rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+    }
+
+    h3 {
+        font-size: 1.1rem;
+    }
+}
+
+/* =================================
+   Utility Classes
+   ================================= */
+.text-center {
+    text-align: center;
+}
+
+.text-md-end {
+    text-align: end;
+}
+
+.transition-card {
+    transition: all 0.3s ease;
+}
+
+.transition-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+.shadow-sm {
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
+}
+
+.shadow {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+.shadow-lg {
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+}
+
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+.mb-4 { margin-bottom: 2rem; }
+.mb-5 { margin-bottom: 3rem; }
+
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mt-4 { margin-top: 2rem; }
+.mt-5 { margin-top: 3rem; }
+
+.me-2 { margin-right: 1rem; }
+.ms-2 { margin-left: 1rem; }
+
+.p-5 { padding: 3rem; }
+
+.fw-bold { font-weight: 600; }
+
+.d-block { display: block; }
+.d-flex { display: flex; }
+
+.align-items-center { align-items: center; }
+
+/* Loading Animation */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.spinner {
+    animation: spin 1s linear infinite;
+}
+
+/* =================================
+   Select Dropdown Styles
+   ================================= */
+select {
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    border: 1px solid var(--neutral);
+    border-radius: 4px;
+    padding: 0.5rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+select:hover {
+    border-color: var(--primary-color);
+}
+
+select option {
+    background-color: var(--white);
+    color: var(--dark-color);
+}
+
+select option:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}

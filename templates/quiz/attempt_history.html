@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Attempt History - Quiz System{% endblock %}
+
+{% block extra_css %}
+<style>
+    .history-card {
+        transition: all 0.3s ease;
+        border-left: 5px solid #0d6efd;
+    }
+    .history-card.passed {
+        border-left-color: #198754;
+    }
+    .history-card.failed {
+        border-left-color: #dc3545;
+    }
+    .history-card:hover {
+        transform: translateX(5px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    }
+    .badge-score {
+        font-size: 1.1rem;
+        padding: 0.5rem 1rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h1 class="mb-2"><i class="fas fa-history text-primary"></i> Attempt History</h1>
+            <p class="text-muted">Your quiz attempt records and performance details.</p>
+        </div>
+    </div>
+
+    {% if attempts %}
+        <!-- Filter/Search could be added here -->
+        <div class="row">
+            <div class="col-md-12">
+                {% for attempt in attempts %}
+                    <div class="card history-card {% if attempt.is_passed %}passed{% else %}failed{% endif %} mb-3 shadow-sm">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <h5 class="card-title mb-2">
+                                        {{ attempt.quiz.title }}
+                                        {% if attempt.is_passed %}
+                                            <span class="badge bg-success ms-2">
+                                                <i class="fas fa-check"></i> Passed
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-danger ms-2">
+                                                <i class="fas fa-times"></i> Failed
+                                            </span>
+                                        {% endif %}
+                                    </h5>
+                                    <p class="text-muted mb-1">
+                                        <i class="fas fa-calendar"></i> 
+                                        {{ attempt.completed_at|date:"M d, Y \a\t H:i" }}
+                                    </p>
+                                    <p class="text-muted mb-0">
+                                        <i class="fas fa-tasks"></i> 
+                                        {{ attempt.quiz.questions.count }} Questions | 
+                                        <i class="fas fa-hourglass"></i> 
+                                        {{ attempt.quiz.duration_minutes }} minutes
+                                    </p>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="text-center">
+                                        <p class="text-muted mb-1">Score</p>
+                                        <span class="badge badge-score {% if attempt.is_passed %}bg-success{% else %}bg-danger{% endif %}">
+                                            {{ attempt.total_marks_obtained }}/{{ attempt.total_marks }}
+                                        </span>
+                                        <p class="text-muted mt-2 mb-0">
+                                            {% widthratio attempt.total_marks_obtained attempt.total_marks 100 %}%
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 text-md-end">
+                                    <a href="{% url 'quiz:quiz_result' attempt.id %}" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-eye"></i> View Details
+                                    </a>
+                                    <a href="{% url 'quiz:start_quiz' attempt.quiz.id %}" class="btn btn-sm btn-outline-success mt-2">
+                                        <i class="fas fa-redo"></i> Re-attempt
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Statistics Summary -->
+        <div class="row mt-5">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="fas fa-list fa-3x text-primary mb-3"></i>
+                        <p class="text-muted">Total Attempts</p>
+                        <h2 class="text-primary">{{ attempts|length }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                        <p class="text-muted">Passed</p>
+                        <h2 class="text-success" id="passedCount">0</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="fas fa-percentage fa-3x text-info mb-3"></i>
+                        <p class="text-muted">Success Rate</p>
+                        <h2 class="text-info" id="successRate">0%</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    {% else %}
+        <div class="alert alert-info text-center py-5">
+            <i class="fas fa-inbox fa-3x mb-3"></i>
+            <h5>No Attempt History</h5>
+            <p class="text-muted mb-3">You haven't attempted any quizzes yet.</p>
+            <a href="{% url 'quiz:dashboard' %}" class="btn btn-primary">
+                <i class="fas fa-play"></i> Start Your First Quiz
+            </a>
+        </div>
+    {% endif %}
+
+    <!-- Back Button -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <a href="{% url 'quiz:dashboard' %}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var passedCards = document.querySelectorAll('.history-card.passed');
+    var totalAttempts = document.querySelectorAll('.history-card').length;
+    var passedCount = passedCards.length;
+    
+    document.getElementById('passedCount').textContent = passedCount;
+    
+    if (totalAttempts > 0) {
+        var rate = Math.round((passedCount / totalAttempts) * 100);
+        document.getElementById('successRate').textContent = rate + '%';
+    }
+});
+</script>
+{% endblock %}
+{% endblock %}
